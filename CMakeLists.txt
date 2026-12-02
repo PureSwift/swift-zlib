@@ -1,4 +1,4 @@
-# Builds the installable artifact: a libz.so.1 a program compiled against the reference can
+# With SWIFTZLIB_BUILD_C_ABI, builds the installable artifact: a libz.so.1 a program compiled against the reference can
 # load unchanged. Linux only, and on purpose: that is the platform the conformance suite runs
 # against, and a build path no check exercises is a claim, not a capability.
 #
@@ -20,6 +20,19 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
+endif()
+
+# -- the Swift libraries, for a system image ------------------------------------
+#
+# By default this builds LZ77, Zlib and GZip as shared Swift libraries in the compiler's resource
+# directory, for a system image (Buildroot and the like) whose programs link them like the
+# system's own. SWIFTZLIB_BUILD_C_ABI builds libz.so.1 instead, as the rest of this file does.
+
+option(SWIFTZLIB_BUILD_C_ABI "Build libz.so.1, zlib's C ABI, rather than the Swift libraries" OFF)
+if(NOT SWIFTZLIB_BUILD_C_ABI)
+    list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake/modules)
+    include(SwiftZlibLibraries)
+    return()
 endif()
 
 # The version the library reports and the soname it is loaded by. These come from the reference
