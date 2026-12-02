@@ -132,7 +132,7 @@ unchanged. The Swift engine knows nothing about it: `ZlibABI` is a separate targ
 vendored `zlib.h`, so the exported ABI cannot drift from what clients were compiled against.
 
 ```
-cmake -S . -B build/cmake -G Ninja && cmake --build build/cmake
+cmake -S . -B build/cmake -G Ninja -DSWIFTZLIB_BUILD_C_ABI=ON && cmake --build build/cmake
 ./scripts/check_exports.sh          # exactly the reference's 88 symbols, right version nodes
 ./scripts/run_conformance.sh        # differential test against the system libz
 ./scripts/check_embedded.sh         # Embedded Swift round trip, and bare-metal compilation
