@@ -39,7 +39,7 @@ jobs:
           make install
           ldconfig
 
-      - run: cmake -S . -B build/cmake -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - run: cmake -S . -B build/cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -DSWIFTZLIB_BUILD_C_ABI=ON
       - run: cmake --build build/cmake
 
       - name: Fuzz a fresh batch
